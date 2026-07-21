@@ -11,3 +11,23 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model Manufacturer {
+  id Int @id @default(autoincrement())
+  name String @unique
+  processors Processor[]
+}
+
+model Processor {
+  id Int @id @default(autoincrement())
+  name String
+  manufacturerId Int
+  cores Int
+  threads Int
+  baseClockMhz Int
+  boostClockMhz Int?
+  socket String 
+
+
+  manufacturer Manufacturer @relation(fields: [manufacturerId], references: [id])
+}
