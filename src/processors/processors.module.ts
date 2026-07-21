@@ -4,6 +4,6 @@ import { ProcessorsService } from './processors.service';
 
 @Module({
   controllers: [ProcessorsController],
-  providers: [ProcessorsService]
+  providers: [ProcessorsService],
 })
 export class ProcessorsModule {}

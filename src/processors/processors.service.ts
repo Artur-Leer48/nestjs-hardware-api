@@ -1,4 +1,8 @@
 import { Injectable } from '@nestjs/common';
 
 @Injectable()
-export class ProcessorsService {}
+export class ProcessorsService {
+    findAll(): string {
+        return 'Processor List';
+    }
+}
