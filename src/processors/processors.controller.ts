@@ -5,8 +5,8 @@ import { ProcessorsService } from './processors.service';
 export class ProcessorsController {
   constructor(private readonly processorsService: ProcessorsService) {}
 
-  @Get('dd')
-  findAll(): string {
+  @Get('')
+  findAll() {
     return this.processorsService.findAll();
   }
 }

@@ -1,8 +1,10 @@
 import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class ProcessorsService {
-    findAll(): string {
-        return 'Processor List';
+    constructor(private readonly prisma: PrismaService){}
+    findAll() {
+        return this.prisma.processor.findMany();
     }
 }
