@@ -1,5 +1,6 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Post, Body } from '@nestjs/common';
 import { ProcessorsService } from './processors.service';
+import { CreateProcessorDto } from './dto/create-processor.dto';
 
 @Controller('processors')
 export class ProcessorsController {
@@ -9,4 +10,10 @@ export class ProcessorsController {
   findAll() {
     return this.processorsService.findAll();
   }
+
+  @Post()
+  create(@Body() createProcessorDto: CreateProcessorDto){
+    return this.processorsService.create(createProcessorDto);
+  }
+
 }
